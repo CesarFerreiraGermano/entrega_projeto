@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise sobre base gerada para a O&amp;S Gestão · Kalidash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:           #0A0220;
+  --bg-2:         #0F022D;
+  --bg-3:         #170839;
+  --bg-card:      #14062F;
+  --line:         #2A1060;
+  --line-soft:    #1E0A40;
+  --ink:          #F5F0FF;
+  --ink-2:        #BFB1DD;
+  --ink-mute:     #7F6BA8;
+  --brand:        #905BF4;
+  --brand-deep:   #4E2BCD;
+  --brand-bright: #B391FF;
+  --brand-pale:   #C4B5FD;
+  --accent:       #FFD166;
+  --success:      #6EE7B7;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 1200px 600px at 80% -10%, rgba(144, 91, 244, 0.18), transparent 60%),
+    radial-gradient(ellipse 900px 500px at -10% 30%, rgba(78, 43, 205, 0.14), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+.shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 48px 96px;
+}
+
+@media (max-width: 768px) {
+  .shell { padding: 32px 20px 64px; }
+}
+
+/* ==== HEADER / HERO ==== */
+.brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: 20px;
+  margin-bottom: 80px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.brand-row .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.brand-row .logo .dot {
+  width: 8px; height: 8px;
+  background: var(--brand);
+  border-radius: 50%;
+  box-shadow: 0 0 16px var(--brand);
+}
+
+.hero {
+  margin-bottom: 96px;
+  position: relative;
+}
+
+.hero .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brand-bright);
+  margin-bottom: 32px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero .meta .pulse {
+  width: 6px; height: 6px;
+  background: var(--brand-bright);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(48px, 7.5vw, 96px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  max-width: 1100px;
+  margin-bottom: 40px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--brand-pale);
+  font-variation-settings: 'opsz' 144;
+}
+
+.hero .lede {
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  font-weight: 300;
+}
+
+/* ==== KPI BAR ==== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 96px;
+}
+
+@media (max-width: 768px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.kpi {
+  padding: 32px 28px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+
+.kpi:last-child { border-right: none; }
+
+@media (max-width: 768px) {
+  .kpi:nth-child(2n) { border-right: none; }
+  .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+
+.kpi-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 12px;
+}
+
+.kpi-value {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.kpi-sub {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 8px;
+  font-weight: 300;
+}
+
+/* ==== SECTION ==== */
+section {
+  margin-bottom: 96px;
+  position: relative;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 32px;
+  align-items: baseline;
+  margin-bottom: 48px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--brand-bright);
+  padding-top: 6px;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--brand-pale);
+  font-weight: 300;
+}
+
+.section-deck {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 720px;
+  margin-top: 12px;
+  font-weight: 300;
+}
+
+/* ==== CARD / PANEL ==== */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 32px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.panel-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.panel-title em {
+  font-style: italic;
+  color: var(--brand-pale);
+  font-weight: 400;
+}
+
+.panel-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ==== HORIZONTAL BAR CHART ==== */
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 80px;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.bar-label {
+  color: var(--ink);
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  height: 8px;
+  background: var(--line-soft);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-deep) 0%, var(--brand) 50%, var(--brand-bright) 100%);
+  border-radius: 1px;
+  transform-origin: left;
+  animation: barGrow 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.bar-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  text-align: right;
+  color: var(--ink-2);
+}
+
+.bar-value strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .bar-row { grid-template-columns: 1fr 80px; gap: 8px; }
+  .bar-label { grid-column: 1 / -1; font-size: 13px; }
+  .bar-track { grid-column: 1 / 2; }
+  .bar-value { grid-column: 2 / 3; }
+}
+
+/* ==== TWO-COL LAYOUT ==== */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 900px) { .three-col { grid-template-columns: 1fr; } }
+
+/* ==== DONUT / RADIAL ==== */
+.donut-wrap {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+@media (max-width: 768px) { .donut-wrap { grid-template-columns: 1fr; gap: 24px; } }
+
+.donut svg { width: 100%; height: auto; display: block; }
+
+.donut-center-num {
+  font-family: 'Fraunces', serif;
+  font-size: 38px;
+  font-weight: 400;
+  fill: var(--ink);
+}
+
+.donut-center-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  fill: var(--ink-mute);
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legend-item {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.legend-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.legend-text {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.legend-text small {
+  display: block;
+  color: var(--ink-mute);
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.legend-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+
+.legend-value small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink-mute);
+  margin-top: 2px;
+}
+
+/* ==== STATE TABLE ==== */
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+@media (max-width: 900px) { .state-grid { grid-template-columns: 1fr; } }
+
+.state-card {
+  background: var(--bg-card);
+  padding: 24px;
+  position: relative;
+}
+
+.state-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.state-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--brand-bright);
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+
+.state-num strong {
+  font-size: 13px;
+}
+
+.state-cities {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.state-cities li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line-soft);
+  color: var(--ink-2);
+}
+
+.state-cities li:last-child { border-bottom: none; }
+.state-cities .c-name { color: var(--ink); font-weight: 400; }
+.state-cities .c-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-mute); }
+
+/* ==== HEATMAP-LIKE TABLE ==== */
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.matrix th, .matrix td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.matrix th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+
+.matrix td.num {
+  font-family: 'JetBrains Mono', monospace;
+  text-align: right;
+  color: var(--ink);
+}
+
+.matrix .pct-cell {
+  position: relative;
+  font-family: 'JetBrains Mono', monospace;
+  text-align: right;
+}
+
+.matrix .pct-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--brand);
+  opacity: 0.18;
+  transform-origin: left;
+}
+
+.matrix .pct-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==== CALLOUT ==== */
+.callout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  padding: 40px 48px;
+  border-left: 2px solid var(--brand);
+  background: linear-gradient(90deg, rgba(144, 91, 244, 0.08), transparent 70%);
+  margin: 32px 0;
+}
+
+.callout-quote {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--brand-pale);
+  font-weight: 300;
+}
+
+.callout-text {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.callout-text em {
+  color: var(--brand-pale);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .callout { padding: 24px; gap: 16px; }
+  .callout-text { font-size: 18px; }
+}
+
+/* ==== FACT GRID ==== */
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 900px) { .fact-grid { grid-template-columns: 1fr; } }
+
+.fact {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+.fact-num {
+  font-family: 'Fraunces', serif;
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--brand-pale);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.fact-num small {
+  font-size: 24px;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.fact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+
+.fact-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  font-weight: 300;
+}
+
+/* ==== STACKED BAR ==== */
+.stacked {
+  display: flex;
+  height: 56px;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 24px 0 16px;
+  border: 1px solid var(--line);
+}
+
+.stacked-seg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  transition: filter 0.2s;
+}
+
+.stacked-seg:hover { filter: brightness(1.2); }
+
+.stacked-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.stacked-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stacked-legend-swatch {
+  width: 12px; height: 12px;
+  border-radius: 1px;
+}
+
+/* ==== DDD GRID ==== */
+.ddd-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+@media (max-width: 900px) { .ddd-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.ddd-cell {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 18px 16px;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ddd-cell::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  background: var(--brand);
+  width: var(--w, 0%);
+  animation: barGrow 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: left;
+}
+
+.ddd-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.ddd-num small {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--brand-bright);
+  margin-left: 6px;
+  letter-spacing: 0.05em;
+}
+
+.ddd-label {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+/* ==== METHOD / FOOTER ==== */
+.method {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 40px 48px;
+  border-radius: 4px;
+}
+
+.method h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.method ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.method li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  font-weight: 300;
+}
+
+.method li::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  margin-top: 9px;
+  margin-left: 4px;
+}
+
+.method li strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+footer {
+  margin-top: 80px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+footer .signature {
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+footer .signature .dot {
+  width: 6px; height: 6px;
+  background: var(--brand);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--brand);
+}
+
+@media (max-width: 600px) {
+  footer { flex-direction: column; gap: 16px; align-items: flex-start; }
+}
+
+/* ==== Reveal animation ==== */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section, .hero, .kpi-grid {
+  animation: reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- BRAND ROW -->
+  <div class="brand-row">
+    <div class="logo"><span class="dot"></span> Kalidash · O&amp;S Gestão</div>
+    <div>Relatório · 2026</div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="meta"><span class="pulse"></span> Análise exploratória · Base de profissionais</div>
+    <h1>Análise sobre a <em>base gerada</em> para a O&amp;S Gestão.</h1>
+    <p class="lede">
+      Um retrato exploratório dos 25.007 profissionais da base efetiva —
+      considerando apenas quem não negou ser a pessoa do contato. É um olhar sobre
+      como se distribuem geograficamente, em quais funções se concentram, e
+      como respondem aos critérios definidos pela O&amp;S Gestão.
+    </p>
+  </section>
+
+  <!-- KPI BAR -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Total de registros</div>
+      <div class="kpi-value">25.007</div>
+      <div class="kpi-sub">profissionais na base</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Cidades cobertas</div>
+      <div class="kpi-value">43</div>
+      <div class="kpi-sub">em 9 estados brasileiros</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Cargos distintos</div>
+      <div class="kpi-value">126</div>
+      <div class="kpi-sub">do catálogo de referência</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Mão-de-obra direta</div>
+      <div class="kpi-value">16.669</div>
+      <div class="kpi-sub">profissionais em frente de obra</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: GEOGRAFIA -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <div>
+        <h2 class="section-title">Onde a base <em>está</em>.</h2>
+        <p class="section-deck">
+          O Sudeste concentra 81,8% dos profissionais — reflexo direto
+          dos polos de operação da O&amp;S Gestão e dos corredores industriais entre
+          São Paulo, Rio de Janeiro, Minas Gerais e Espírito Santo. São Paulo
+          lidera com 27,6% da base, seguido de perto por Rio de Janeiro
+          (24,7%).
+        </p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Distribuição por <em>estado</em></div>
+          <div class="panel-meta">N = 25.007</div>
+        </div>
+        <div class="bars">
+          
+          <div class="bar-row">
+            <div class="bar-label">São Paulo</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div>
+            <div class="bar-value"><strong>6.896</strong> · 27,6%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">Rio de Janeiro</div>
+            <div class="bar-track"><div class="bar-fill" style="width:89.5%"></div></div>
+            <div class="bar-value"><strong>6.173</strong> · 24,7%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">Minas Gerais</div>
+            <div class="bar-track"><div class="bar-fill" style="width:79.1%"></div></div>
+            <div class="bar-value"><strong>5.458</strong> · 21,8%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">Espírito Santo</div>
+            <div class="bar-track"><div class="bar-fill" style="width:27.9%"></div></div>
+            <div class="bar-value"><strong>1.927</strong> · 7,7%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">Pará</div>
+            <div class="bar-track"><div class="bar-fill" style="width:16.6%"></div></div>
+            <div class="bar-value"><strong>1.145</strong> · 4,6%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">Goiás</div>
+            <div class="bar-track"><div class="bar-fill" style="width:14.1%"></div></div>
+            <div class="bar-value"><strong>975</strong> · 3,9%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">Pernambuco</div>
+            <div class="bar-track"><div class="bar-fill" style="width:14.0%"></div></div>
+            <div class="bar-value"><strong>968</strong> · 3,9%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">Maranhão</div>
+            <div class="bar-track"><div class="bar-fill" style="width:12.1%"></div></div>
+            <div class="bar-value"><strong>833</strong> · 3,3%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">Ceará</div>
+            <div class="bar-track"><div class="bar-fill" style="width:9.2%"></div></div>
+            <div class="bar-value"><strong>632</strong> · 2,5%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Distribuição por <em>região</em></div>
+          <div class="panel-meta">5 macrorregiões · 4 presentes</div>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="70" stroke="rgba(255,255,255,0.04)" stroke-width="28" fill="none"/>
+              <path d="M 100.00 30.00 A 70 70 0 1 1 36.28 71.02" stroke="#905BF4" stroke-width="28" fill="none" stroke-linecap="butt" /><path d="M 36.28 71.02 A 70 70 0 0 1 64.45 39.70" stroke="#7E4FFF" stroke-width="28" fill="none" stroke-linecap="butt" /><path d="M 64.45 39.70 A 70 70 0 0 1 83.02 32.09" stroke="#C4B5FD" stroke-width="28" fill="none" stroke-linecap="butt" /><path d="M 83.02 32.09 A 70 70 0 0 1 100.00 30.00" stroke="#4E2BCD" stroke-width="28" fill="none" stroke-linecap="butt" />
+              <text x="100" y="102" text-anchor="middle" class="donut-center-num" style="font-size:28px">25.007</text>
+              <text x="100" y="122" text-anchor="middle" class="donut-center-label">Profissionais</text>
+            </svg>
+          </div>
+          <div class="legend">
+            
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:#905BF4"></span>
+              <div class="legend-text">Sudeste<small>4 estados</small></div>
+              <div class="legend-value">20.454<small>81,8%</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:#7E4FFF"></span>
+              <div class="legend-text">Nordeste<small>3 estados</small></div>
+              <div class="legend-value">2.433<small>9,7%</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:#C4B5FD"></span>
+              <div class="legend-text">Norte<small>1 estado</small></div>
+              <div class="legend-value">1.145<small>4,6%</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:#4E2BCD"></span>
+              <div class="legend-text">Centro-Oeste<small>1 estado</small></div>
+              <div class="legend-value">975<small>3,9%</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px">
+      <div class="state-grid">
+        
+        <div class="state-card">
+          <div class="state-name">São Paulo</div>
+          <div class="state-num"><strong>6.896</strong> · 27,6% da base</div>
+          <ul class="state-cities">
+            <li><span class="c-name">São Paulo</span><span class="c-val">4.258</span></li><li><span class="c-name">Sorocaba</span><span class="c-val">978</span></li><li><span class="c-name">Campinas</span><span class="c-val">752</span></li><li><span class="c-name">Paulínia</span><span class="c-val">428</span></li><li><span class="c-name">Santos</span><span class="c-val">241</span></li>
+          </ul>
+        </div>
+
+        <div class="state-card">
+          <div class="state-name">Rio de Janeiro</div>
+          <div class="state-num"><strong>6.173</strong> · 24,7% da base</div>
+          <ul class="state-cities">
+            <li><span class="c-name">Rio de Janeiro</span><span class="c-val">2.274</span></li><li><span class="c-name">Itaguaí</span><span class="c-val">1.754</span></li><li><span class="c-name">Macaé</span><span class="c-val">1.192</span></li><li><span class="c-name">Volta Redonda</span><span class="c-val">494</span></li><li><span class="c-name">Angra dos Reis</span><span class="c-val">459</span></li>
+          </ul>
+        </div>
+
+        <div class="state-card">
+          <div class="state-name">Minas Gerais</div>
+          <div class="state-num"><strong>5.458</strong> · 21,8% da base</div>
+          <ul class="state-cities">
+            <li><span class="c-name">Belo Horizonte</span><span class="c-val">1.635</span></li><li><span class="c-name">Ipatinga</span><span class="c-val">719</span></li><li><span class="c-name">Mariana</span><span class="c-val">671</span></li><li><span class="c-name">Itabira</span><span class="c-val">652</span></li><li><span class="c-name">Ouro Preto</span><span class="c-val">630</span></li>
+          </ul>
+        </div>
+
+        <div class="state-card">
+          <div class="state-name">Espírito Santo</div>
+          <div class="state-num"><strong>1.927</strong> · 7,7% da base</div>
+          <ul class="state-cities">
+            <li><span class="c-name">Vitória</span><span class="c-val">890</span></li><li><span class="c-name">Aracruz</span><span class="c-val">436</span></li><li><span class="c-name">Serra</span><span class="c-val">359</span></li><li><span class="c-name">Anchieta</span><span class="c-val">136</span></li><li><span class="c-name">Linhares</span><span class="c-val">106</span></li>
+          </ul>
+        </div>
+
+        <div class="state-card">
+          <div class="state-name">Pará</div>
+          <div class="state-num"><strong>1.145</strong> · 4,6% da base</div>
+          <ul class="state-cities">
+            <li><span class="c-name">Belém</span><span class="c-val">499</span></li><li><span class="c-name">Parauapebas</span><span class="c-val">219</span></li><li><span class="c-name">Barcarena</span><span class="c-val">166</span></li><li><span class="c-name">Canaã dos Carajás</span><span class="c-val">150</span></li><li><span class="c-name">Marabá</span><span class="c-val">111</span></li>
+          </ul>
+        </div>
+
+        <div class="state-card">
+          <div class="state-name">Goiás</div>
+          <div class="state-num"><strong>975</strong> · 3,9% da base</div>
+          <ul class="state-cities">
+            <li><span class="c-name">Goiânia</span><span class="c-val">492</span></li><li><span class="c-name">Catalão</span><span class="c-val">194</span></li><li><span class="c-name">Anápolis</span><span class="c-val">190</span></li><li><span class="c-name">Rio Verde</span><span class="c-val">99</span></li>
+          </ul>
+        </div>
+
+        <div class="state-card">
+          <div class="state-name">Pernambuco</div>
+          <div class="state-num"><strong>968</strong> · 3,9% da base</div>
+          <ul class="state-cities">
+            <li><span class="c-name">Recife</span><span class="c-val">614</span></li><li><span class="c-name">Suape</span><span class="c-val">187</span></li><li><span class="c-name">Paulista</span><span class="c-val">96</span></li><li><span class="c-name">Goiana</span><span class="c-val">71</span></li>
+          </ul>
+        </div>
+
+        <div class="state-card">
+          <div class="state-name">Maranhão</div>
+          <div class="state-num"><strong>833</strong> · 3,3% da base</div>
+          <ul class="state-cities">
+            <li><span class="c-name">São Luís</span><span class="c-val">419</span></li><li><span class="c-name">Imperatriz</span><span class="c-val">295</span></li><li><span class="c-name">Açailândia</span><span class="c-val">119</span></li>
+          </ul>
+        </div>
+
+        <div class="state-card">
+          <div class="state-name">Ceará</div>
+          <div class="state-num"><strong>632</strong> · 2,5% da base</div>
+          <ul class="state-cities">
+            <li><span class="c-name">Fortaleza</span><span class="c-val">398</span></li><li><span class="c-name">Pecém</span><span class="c-val">84</span></li><li><span class="c-name">Maracanaú</span><span class="c-val">80</span></li><li><span class="c-name">Caucaia</span><span class="c-val">70</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <div>
+        <h2 class="section-title">Quem <em>são</em> esses profissionais.</h2>
+        <p class="section-deck">
+          A base tem quase 67% dos profissionais como mão-de-obra operacional direta
+          e os demais se dividem entre cargos táticos, de baixa liderança ou 
+          operacionais indiretos.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stacked bar -->
+    <div class="panel" style="margin-bottom:24px">
+      <div class="panel-head">
+        <div class="panel-title">Mix <em>direto/indireto</em></div>
+        <div class="panel-meta">Composição da base</div>
+      </div>
+      
+      <div class="stacked">
+        <div class="stacked-seg" style="width:66.66%; background:linear-gradient(90deg, var(--brand-deep), var(--brand))">DIRETO · 16.669 · 66,7%</div>
+        <div class="stacked-seg" style="width:33.34%; background:linear-gradient(90deg, var(--brand-bright), var(--brand-pale)); color:var(--bg)">INDIRETO · 8.338 · 33,3%</div>
+      </div>
+      <div class="stacked-legend">
+        <div class="stacked-legend-item"><span class="stacked-legend-swatch" style="background:var(--brand)"></span> Mão-de-obra direta — atuação operacional em obra</div>
+        <div class="stacked-legend-item"><span class="stacked-legend-swatch" style="background:var(--brand-pale)"></span> Mão-de-obra indireta — apoio, supervisão e gestão</div>
+      </div>
+    </div>
+
+    <!-- Heatmap-like detalhamento por grupo -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Detalhe por <em>tipo × nível</em></div>
+        <div class="panel-meta">Composição efetiva da base</div>
+      </div>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th style="width:30%">Grupo</th>
+            <th style="width:15%; text-align:right">Quantidade</th>
+            <th style="width:55%">Participação relativa</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong style="color:var(--ink)">Direto</strong> · <span style="color:var(--ink-2)">Operacional</span></td>
+            <td class="num">16.669</td>
+            <td class="pct-cell"><div class="pct-fill" style="transform:scaleX(1.0000)"></div><span class="pct-text">66,7%</span></td>
+          </tr>
+
+          <tr>
+            <td><strong style="color:var(--ink)">Indireto</strong> · <span style="color:var(--ink-2)">Tático 1</span></td>
+            <td class="num">3.222</td>
+            <td class="pct-cell"><div class="pct-fill" style="transform:scaleX(0.1933)"></div><span class="pct-text">12,9%</span></td>
+          </tr>
+
+          <tr>
+            <td><strong style="color:var(--ink)">Indireto</strong> · <span style="color:var(--ink-2)">Baixa Liderança</span></td>
+            <td class="num">3.179</td>
+            <td class="pct-cell"><div class="pct-fill" style="transform:scaleX(0.1907)"></div><span class="pct-text">12,7%</span></td>
+          </tr>
+
+          <tr>
+            <td><strong style="color:var(--ink)">Indireto</strong> · <span style="color:var(--ink-2)">Operacional</span></td>
+            <td class="num">1.550</td>
+            <td class="pct-cell"><div class="pct-fill" style="transform:scaleX(0.0930)"></div><span class="pct-text">6,2%</span></td>
+          </tr>
+
+          <tr>
+            <td><strong style="color:var(--ink)">Indireto</strong> · <span style="color:var(--ink-2)">Tático 2</span></td>
+            <td class="num">387</td>
+            <td class="pct-cell"><div class="pct-fill" style="transform:scaleX(0.0232)"></div><span class="pct-text">1,6%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <div class="callout-quote">"</div>
+      <div class="callout-text">
+        A camada operacional direta — 16.669 profissionais — sustenta a base.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div>
+        <h2 class="section-title">As funções <em>mais presentes</em>.</h2>
+        <p class="section-deck">
+          Análise sobre os principais cargos presentes na base.
+        </p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Top 15 <em>cargos</em> da base</div>
+        <div class="panel-meta">126 cargos distintos no total</div>
+      </div>
+      <div class="bars">
+        
+        <div class="bar-row">
+          <div class="bar-label" title="Mecânico Industrial">Mecânico Industrial</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div>
+          <div class="bar-value"><strong>2.205</strong> · 8,82%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Montador de Andaime">Montador de Andaime</div>
+          <div class="bar-track"><div class="bar-fill" style="width:78.3%"></div></div>
+          <div class="bar-value"><strong>1.727</strong> · 6,91%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Supervisor de Manutenção">Supervisor de Manutenção</div>
+          <div class="bar-track"><div class="bar-fill" style="width:65.1%"></div></div>
+          <div class="bar-value"><strong>1.436</strong> · 5,74%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Eletricista">Eletricista</div>
+          <div class="bar-track"><div class="bar-fill" style="width:55.3%"></div></div>
+          <div class="bar-value"><strong>1.219</strong> · 4,87%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Supervisor de Obras">Supervisor de Obras</div>
+          <div class="bar-track"><div class="bar-fill" style="width:48.8%"></div></div>
+          <div class="bar-value"><strong>1.077</strong> · 4,31%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Caldeireiro">Caldeireiro</div>
+          <div class="bar-track"><div class="bar-fill" style="width:47.8%"></div></div>
+          <div class="bar-value"><strong>1.055</strong> · 4,22%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Pedreiro Industrial">Pedreiro Industrial</div>
+          <div class="bar-track"><div class="bar-fill" style="width:46.6%"></div></div>
+          <div class="bar-value"><strong>1.027</strong> · 4,11%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Gestor de Obra">Gestor de Obra</div>
+          <div class="bar-track"><div class="bar-fill" style="width:42.4%"></div></div>
+          <div class="bar-value"><strong>936</strong> · 3,74%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Ajudante">Ajudante</div>
+          <div class="bar-track"><div class="bar-fill" style="width:40.1%"></div></div>
+          <div class="bar-value"><strong>885</strong> · 3,54%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Pintor">Pintor</div>
+          <div class="bar-track"><div class="bar-fill" style="width:36.6%"></div></div>
+          <div class="bar-value"><strong>807</strong> · 3,23%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Coordenador de Operações">Coordenador de Operações</div>
+          <div class="bar-track"><div class="bar-fill" style="width:34.8%"></div></div>
+          <div class="bar-value"><strong>768</strong> · 3,07%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Carpinteiro">Carpinteiro</div>
+          <div class="bar-track"><div class="bar-fill" style="width:33.0%"></div></div>
+          <div class="bar-value"><strong>727</strong> · 2,91%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Encanador">Encanador</div>
+          <div class="bar-track"><div class="bar-fill" style="width:32.6%"></div></div>
+          <div class="bar-value"><strong>718</strong> · 2,87%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Auxiliar de Produção">Auxiliar de Produção</div>
+          <div class="bar-track"><div class="bar-fill" style="width:32.1%"></div></div>
+          <div class="bar-value"><strong>707</strong> · 2,83%</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label" title="Soldador">Soldador</div>
+          <div class="bar-track"><div class="bar-fill" style="width:30.4%"></div></div>
+          <div class="bar-value"><strong>670</strong> · 2,68%</div>
+        </div>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <div>
+        <h2 class="section-title">A pegada <em>territorial</em> via DDDs.</h2>
+        <p class="section-deck">
+          Os DDDs revelam onde os profissionais efetivamente residem — útil
+          como sinal complementar à cidade declarada. O código 31 (Belo Horizonte)
+          lidera com 18,4% dos números brasileiros, seguido por
+          21 (Rio · Capital) e 11 (São Paulo · Capital). A presença forte do 22
+          (Norte Fluminense) e do 19 (Campinas) indica o peso dos polos de Macaé
+          e Paulínia na base.
+        </p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Top 10 <em>DDDs</em></div>
+          <div class="panel-meta">Brasil · 24.808 contatos</div>
+        </div>
+        <div class="ddd-grid">
+          
+          <div class="ddd-cell" style="--w:100.0%">
+            <div class="ddd-num">31<small>18,4%</small></div>
+            <div class="ddd-label">Belo Horizonte<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">4.575</span></div>
+          </div>
+
+          <div class="ddd-cell" style="--w:86.8%">
+            <div class="ddd-num">21<small>16,0%</small></div>
+            <div class="ddd-label">Rio · Capital<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">3.973</span></div>
+          </div>
+
+          <div class="ddd-cell" style="--w:60.5%">
+            <div class="ddd-num">11<small>11,1%</small></div>
+            <div class="ddd-label">São Paulo · Capital<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">2.766</span></div>
+          </div>
+
+          <div class="ddd-cell" style="--w:38.7%">
+            <div class="ddd-num">27<small>7,1%</small></div>
+            <div class="ddd-label">Vitória · Capital<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">1.770</span></div>
+          </div>
+
+          <div class="ddd-cell" style="--w:26.3%">
+            <div class="ddd-num">22<small>4,8%</small></div>
+            <div class="ddd-label">Norte Fluminense<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">1.203</span></div>
+          </div>
+
+          <div class="ddd-cell" style="--w:25.9%">
+            <div class="ddd-num">19<small>4,8%</small></div>
+            <div class="ddd-label">Campinas<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">1.184</span></div>
+          </div>
+
+          <div class="ddd-cell" style="--w:21.0%">
+            <div class="ddd-num">24<small>3,9%</small></div>
+            <div class="ddd-label">Volta Redonda · Sul RJ<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">962</span></div>
+          </div>
+
+          <div class="ddd-cell" style="--w:21.0%">
+            <div class="ddd-num">15<small>3,9%</small></div>
+            <div class="ddd-label">Sorocaba<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">959</span></div>
+          </div>
+
+          <div class="ddd-cell" style="--w:18.6%">
+            <div class="ddd-num">81<small>3,4%</small></div>
+            <div class="ddd-label">Recife<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">852</span></div>
+          </div>
+
+          <div class="ddd-cell" style="--w:13.0%">
+            <div class="ddd-num">91<small>2,4%</small></div>
+            <div class="ddd-label">Belém<br><span style="color:var(--ink-mute);font-family:'JetBrains Mono',monospace;font-size:11px">596</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Padronização de <em>telefones</em></div>
+          <div class="panel-meta">Formato canônico aplicado</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px;padding-top:8px">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:8px">Brasil · padrão E.164 com formatação</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--brand-bright);background:var(--bg-3);padding:16px 20px;border-radius:3px;border:1px solid var(--line)">+55 31 99238-3942</div>
+            <div style="font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.5">
+              24.808 números brasileiros foram normalizados ao formato canônico,
+              com o nono dígito (9) adicionado nos casos em que o número local tinha apenas 8 dígitos.
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--line-soft);padding-top:24px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:8px">Internacional</div>
+            <div style="font-family:'Fraunces',serif;font-size:32px;color:var(--ink);font-weight:400">199</div>
+            <div style="font-size:13px;color:var(--ink-2);margin-top:6px">contatos de outros países (EUA, Portugal, Índia, Reino Unido, entre outros) foram preservados em seu formato original.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <div>
+        <h2 class="section-title">Sinais <em>declarados</em>.</h2>
+        <p class="section-deck">
+          Dois indicadores capturam a postura do profissional diante da
+          interação: a verificação de identidade — separando quem negou ser a
+          pessoa do contato dos demais — e o interesse em fazer parte do banco
+          de talentos da O&amp;S, considerado apenas entre os 25.007
+          profissionais da base efetiva.
+        </p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">É a <em>pessoa</em>?</div>
+          <div class="panel-meta">Sobre a base total · 26.411</div>
+        </div>
+        
+        <div class="donut-wrap">
+          <div class="donut">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="70" stroke="rgba(255,255,255,0.04)" stroke-width="28" fill="none"/>
+              <path d="M 100.00 30.00 A 70 70 0 1 1 77.05 33.87" stroke="#905BF4" stroke-width="28" fill="none" stroke-linecap="butt"/>
+              <path d="M 77.05 33.87 A 70 70 0 0 1 100.00 30.00" stroke="#FFD166" stroke-width="28" fill="none" stroke-linecap="butt"/>
+              <text x="100" y="98" text-anchor="middle" class="donut-center-num">95<tspan font-size="20">%</tspan></text>
+              <text x="100" y="118" text-anchor="middle" class="donut-center-label">Não negaram</text>
+            </svg>
+          </div>
+          <div class="legend">
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:#905BF4"></span>
+              <div class="legend-text">Não negou que é a pessoa<small>Identidade não contestada</small></div>
+              <div class="legend-value">25.007<small>94,7%</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:#FFD166"></span>
+              <div class="legend-text">Negou ser a pessoa<small>Recusa explícita</small></div>
+              <div class="legend-value">1.404<small>5,3%</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Interesse no <em>banco de talentos</em></div>
+          <div class="panel-meta">Entre os que não negaram · 25.007</div>
+        </div>
+        
+        <div class="donut-wrap">
+          <div class="donut">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="70" stroke="rgba(255,255,255,0.04)" stroke-width="28" fill="none"/>
+              <path d="M 100.00 30.00 A 70 70 0 1 1 87.92 168.95" stroke="#905BF4" stroke-width="28" fill="none" stroke-linecap="butt"/>
+              <path d="M 87.92 168.95 A 70 70 0 0 1 96.04 30.11" stroke="#C4B5FD" stroke-width="28" fill="none" stroke-linecap="butt"/>
+              <path d="M 96.04 30.11 A 70 70 0 0 1 100.00 30.00" stroke="#FFD166" stroke-width="28" fill="none" stroke-linecap="butt"/>
+              <text x="100" y="98" text-anchor="middle" class="donut-center-num">53<tspan font-size="20">%</tspan></text>
+              <text x="100" y="118" text-anchor="middle" class="donut-center-label">Aceitaram</text>
+            </svg>
+          </div>
+          <div class="legend">
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:#905BF4"></span>
+              <div class="legend-text">Sim<small>Quer entrar no banco</small></div>
+              <div class="legend-value">13.194<small>52,8%</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:#C4B5FD"></span>
+              <div class="legend-text">Não respondeu<small>Sem manifestação</small></div>
+              <div class="legend-value">11.588<small>46,3%</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:#FFD166"></span>
+              <div class="legend-text">Não<small>Recusa explícita</small></div>
+              <div class="legend-value">225<small>0,9%</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="signature">Feito por time Kalidash</div>
+    <div>O&amp;S Gestão · Análise da base · Mai 2026</div>
+  </footer>
+
+</div>
+</body>
+</html>
